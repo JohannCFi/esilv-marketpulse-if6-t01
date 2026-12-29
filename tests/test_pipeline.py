@@ -6,21 +6,6 @@ from src.app import pipeline
 TICKERS = ["^FCHI", "RNO.PA", "STLAP.PA"]
 
 
-@pytest.fixture(autouse=True)
-def fake_analytics(monkeypatch):
-    # Provisoire : à supprimer quand #9 et #11 seront dans main, pour tester les vrais calculs.
-    def performance(prices):
-        return prices.iloc[-1] / prices.iloc[0] - 1
-
-    def relative(prices, benchmark):
-        result = performance(prices)
-        return result.drop(benchmark) - result[benchmark]
-
-    monkeypatch.setattr(pipeline, "rebase_100", lambda prices: prices / prices.iloc[0] * 100)
-    monkeypatch.setattr(pipeline, "cumulative_performance", performance)
-    monkeypatch.setattr(pipeline, "relative_performance", relative)
-
-
 def fake_loader(monkeypatch, result):
     """Remplace Yahoo Finance par un résultat ou une erreur, et note les appels."""
     calls = []
