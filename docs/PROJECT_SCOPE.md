@@ -37,7 +37,7 @@ Justification : deux constructeurs généralistes concurrents, cotés en euros �
 
 - Période : un an ; fréquence : quotidienne
 - Source : Yahoo Finance
-- Champ de prix : à décider. Point d'attention : des cours ajustés des dividendes ne sont pas directement comparables au CAC 40, qui est un indice de prix hors dividendes.
+- Champ de prix retenu — clôture `Close` avec `auto_adjust=False` pour les trois séries, afin de comparer les variations de prix hors dividendes à celles du CAC 40.
 - Dates manquantes : comparaison sur les seules dates communes aux trois séries
 
 ## KPI et dashboard
