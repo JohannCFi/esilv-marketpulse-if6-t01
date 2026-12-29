@@ -24,7 +24,7 @@ Ce format permet de travailler en parallèle. Le modifier demande l'accord des q
 
 | Étape | Issues | Condition de départ |
 |---|---|---|
-| 0 | Cadrage relu par les quatre membres | Validation des instruments par l'intervenant |
+| 0 | Cadrage relu par les quatre membres | Aucune |
 | 1 | D1 | Étape 0 |
 | 2 | A1, B1, C1 en parallèle | D1 fusionnée |
 | 3 | A2, B2 | A1 pour A2, B1 pour B2 |
