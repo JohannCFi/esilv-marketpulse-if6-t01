@@ -1,6 +1,6 @@
 # Cahier des charges MarketPulse
 
-Statut : **en attente de validation par l'intervenant**
+Statut : **version de remise, décembre 2026**
 
 ## Équipe
 
