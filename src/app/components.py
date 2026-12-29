@@ -18,7 +18,7 @@ def build_performance_chart(
 ) -> go.Figure:
     """Build a comparative performance chart from rebased series."""
     if base_100.empty:
-        raise ValueError("No data available for the selected period.")
+        raise ValueError("Aucune donnée disponible pour la période sélectionnée.")
 
     fig = go.Figure()
 
@@ -52,11 +52,11 @@ def build_performance_chart(
     fig.update_layout(
         title={
             "text": (
-                f"Comparative market performance<br><sup>{start} - {end} | Daily frequency</sup>"
+                f"Comparaison des performances<br><sup>{start} - {end} | Fréquence quotidienne</sup>"
             ),
         },
         xaxis_title="Date",
-        yaxis_title="Indexed performance (base 100)",
+        yaxis_title="Performance en base 100",
         template="plotly_white",
         hovermode="x unified",
         legend={
@@ -124,7 +124,7 @@ def build_kpis(
     """Display absolute and benchmark-relative performance KPIs."""
     cards = [
         build_kpi_card(
-            f"{instrument.name} performance",
+            f"Performance cumulée : {instrument.name}",
             performance[instrument.ticker],
         )
         for instrument in UNIVERSE
@@ -133,7 +133,7 @@ def build_kpis(
     for instrument in (INSTRUMENT_A, INSTRUMENT_B):
         cards.append(
             build_kpi_card(
-                f"{instrument.name} vs {BENCHMARK.name}",
+                f"{instrument.name} face au {BENCHMARK.name}",
                 relative_performance[instrument.ticker],
                 unit=" pts",
             )

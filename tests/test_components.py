@@ -82,7 +82,7 @@ def test_chart_units_and_frequency(sample_data):
     figure = build_performance_chart(sample_data)
 
     assert "base 100" in figure.layout.yaxis.title.text
-    assert "Daily frequency" in figure.layout.title.text
+    assert "Fréquence quotidienne" in figure.layout.title.text
 
 
 def test_chart_displays_period(sample_data):
@@ -93,7 +93,7 @@ def test_chart_displays_period(sample_data):
 
 
 def test_empty_chart_raises_error():
-    with pytest.raises(ValueError, match="No data available"):
+    with pytest.raises(ValueError, match="Aucune donnée disponible"):
         build_performance_chart(pd.DataFrame())
 
 
