@@ -52,7 +52,8 @@ def build_performance_chart(
     fig.update_layout(
         title={
             "text": (
-                f"Comparaison des performances<br><sup>{start} - {end} | Fréquence quotidienne</sup>"
+                "Comparaison des performances"
+                f"<br><sup>{start} - {end} | Fréquence quotidienne</sup>"
             ),
         },
         xaxis_title="Date",
