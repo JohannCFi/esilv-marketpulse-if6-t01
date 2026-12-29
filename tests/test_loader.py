@@ -64,7 +64,7 @@ def test_network_error_is_explained_and_keeps_its_cause(download):
 @pytest.mark.parametrize("response", [None, pd.DataFrame()])
 def test_empty_response_is_explained(download, response):
     download.return_value = response
-    with pytest.raises(RuntimeError, match="aucun cours"):
+    with pytest.raises(RuntimeError, match="service indisponible"):
         load_prices(TICKERS, PERIOD, INTERVAL)
 
 
