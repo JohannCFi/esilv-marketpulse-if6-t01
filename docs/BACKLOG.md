@@ -1,13 +1,13 @@
 # Répartition et backlog
 
-Quatre parts, neuf Issues. Remplacer A, B, C et D par les noms des membres.
+Quatre parts, neuf Issues.
 
 | Membre | Part | Fichiers | Relu par |
 |---|---|---|---|
-| **A** | Données | `src/data/` | B |
-| **B** | Analytics | `src/analytics/` | C |
-| **C** | Dashboard | `src/app/main.py`, `src/app/components.py` | D |
-| **D** | Fondations et intégration | `src/app/pipeline.py`, `.github/`, `scripts/`, README | A |
+| **A** : Clement Romano | Données | `src/data/` | B |
+| **B** : Paul Gouret | Analytics | `src/analytics/` | C |
+| **C** : Charles Boullay | Dashboard | `src/app/main.py`, `src/app/components.py` | D |
+| **D** : Johann Cali | Fondations et intégration | `src/app/pipeline.py`, `.github/`, `scripts/`, README | A |
 
 Chacun est relu par un autre membre et relit lui-même une part. Chacun écrit les tests de son code.
 
@@ -33,9 +33,9 @@ Ce format permet de travailler en parallèle. Le modifier demande l'accord des q
 
 ## Issues
 
-Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est celui que GitHub attribue à la création de l'Issue.
+Les codes A1, B1, etc. servent uniquement à ce document. Le numéro GitHub de chaque Issue est en lien dans son titre et remplace `<n>` dans le nom de la branche.
 
-### D1. Mettre en place les fondations
+### D1. Mettre en place les fondations ([#1](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/1))
 
 - **Développeur / reviewer :** D / A
 - **Branche :** `feature/issue-<n>-fondations`
@@ -45,7 +45,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] Les deux jobs de la CI sont verts sur la PR
   - [ ] `main` est protégée : PR, une approbation et CI verte obligatoires
 
-### A1. Aligner les trois séries
+### A1. Aligner les trois séries ([#3](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/3))
 
 - **Développeur / reviewer :** A / B
 - **Branche :** `feature/issue-<n>-alignement`
@@ -56,7 +56,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] Tests sur des dates non alignées et des dates manquantes
   - [ ] Erreur claire s'il ne reste aucune date commune
 
-### A2. Charger les cours Yahoo Finance
+### A2. Charger les cours Yahoo Finance ([#4](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/4))
 
 - **Développeur / reviewer :** A / B
 - **Branche :** `feature/issue-<n>-acquisition`
@@ -67,7 +67,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] Erreur claire si la source ne répond pas ou si un ticker est vide
   - [ ] Tests avec une réponse Yahoo simulée, sans accès réseau
 
-### B1. Calculer rendements, base 100 et performance cumulée
+### B1. Calculer rendements, base 100 et performance cumulée ([#9](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/9))
 
 - **Développeur / reviewer :** B / C
 - **Branche :** `feature/issue-<n>-rendements-base-100`
@@ -78,7 +78,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] Résultats vérifiés sur un petit exemple calculé à la main
   - [ ] La performance cumulée est cohérente avec la base 100
 
-### B2. Comparer les instruments à l'indice
+### B2. Comparer les instruments à l'indice ([#11](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/11))
 
 - **Développeur / reviewer :** B / C
 - **Branche :** `feature/issue-<n>-comparaison-indice`
@@ -89,7 +89,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] Erreur claire si l'indice est absent des données
   - [ ] Formule et limites expliquées dans la PR
 
-### C1. Créer le graphique et les KPI
+### C1. Créer le graphique et les KPI ([#7](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/7))
 
 - **Développeur / reviewer :** C / D
 - **Branche :** `feature/issue-<n>-graphique-kpi`
@@ -101,7 +101,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] Période, fréquence et unités visibles
   - [ ] Les données d'exemple restent dans les tests
 
-### D2. Relier les données, les calculs et les erreurs
+### D2. Relier les données, les calculs et les erreurs ([#12](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/12))
 
 - **Développeur / reviewer :** D / A
 - **Branche :** `feature/issue-<n>-pipeline`
@@ -112,7 +112,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] Une panne de la source donne un message lisible, sans faire planter l'application
   - [ ] Les deux cas sont testés sans accès réseau
 
-### C2. Assembler le dashboard et le sélecteur de période
+### C2. Assembler le dashboard et le sélecteur de période ([#16](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/16))
 
 - **Développeur / reviewer :** C / D
 - **Branche :** `feature/issue-<n>-selecteur-periode`
@@ -123,7 +123,7 @@ Les codes A1, B1, etc. servent uniquement à ce document. Le numéro `<n>` est c
   - [ ] La base 100 est recalculée au début de la période choisie
   - [ ] Le message d'erreur de D2 s'affiche dans la page
 
-### D3. Vérifier la remise
+### D3. Vérifier la remise ([#14](https://github.com/JohannCFi/esilv-marketpulse-if6-t01/issues/14))
 
 - **Développeur / reviewer :** D / A
 - **Branche :** `feature/issue-<n>-remise`
