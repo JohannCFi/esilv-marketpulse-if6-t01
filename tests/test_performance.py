@@ -1,7 +1,13 @@
 import pandas as pd
 import pytest
 
-from src.analytics.performance import cumulative_performance, daily_returns, rebase_100
+from src.analytics.performance import (
+    cumulative_performance,
+    daily_returns,
+    rebase_100,
+    relative_performance,
+)
+from src.config import BENCHMARK
 
 DATES = pd.to_datetime(["2026-01-05", "2026-01-06", "2026-01-08"])
 
@@ -99,3 +105,29 @@ def test_empty_prices_are_rejected(calculate):
 def test_unsorted_or_duplicate_dates_are_rejected(prices, calculate, order):
     with pytest.raises(ValueError, match="croissantes et sans doublon"):
         calculate(prices.iloc[order])
+
+
+def test_gaps_to_the_benchmark_can_be_positive_or_negative(prices):
+    # Face aux +10,25 % de l'indice : Renault fait +20 %, Stellantis -1 %.
+    prices["RNO.PA"] = [50.0, 55.0, 60.0]
+
+    result = relative_performance(prices, BENCHMARK.ticker)
+
+    expected = pd.Series({"RNO.PA": 0.0975, "STLAP.PA": -0.1125})
+    pd.testing.assert_series_equal(result, expected)
+
+
+def test_falling_less_than_the_benchmark_is_a_positive_gap(prices):
+    prices["^FCHI"] = [8000.0, 7600.0, 6400.0]  # -20 %, contre -12 % pour Renault
+    result = relative_performance(prices, BENCHMARK.ticker)
+    assert result["RNO.PA"] == pytest.approx(0.08)
+
+
+def test_same_performance_as_the_benchmark_gives_a_zero_gap(prices):
+    prices["RNO.PA"] = prices["^FCHI"] / 100
+    assert relative_performance(prices, BENCHMARK.ticker)["RNO.PA"] == pytest.approx(0)
+
+
+def test_missing_benchmark_is_named(prices):
+    with pytest.raises(ValueError, match=r"L'indice \^FCHI est absent"):
+        relative_performance(prices.drop(columns="^FCHI"), BENCHMARK.ticker)
