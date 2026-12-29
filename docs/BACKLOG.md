@@ -1,13 +1,13 @@
 # Répartition et backlog
 
-Quatre parts, neuf Issues. Remplacer A, B, C et D par les noms des membres.
+Quatre parts, neuf Issues.
 
 | Membre | Part | Fichiers | Relu par |
 |---|---|---|---|
-| **A** | Données | `src/data/` | B |
-| **B** | Analytics | `src/analytics/` | C |
-| **C** | Dashboard | `src/app/main.py`, `src/app/components.py` | D |
-| **D** | Fondations et intégration | `src/app/pipeline.py`, `.github/`, `scripts/`, README | A |
+| **A** : Clement Romano | Données | `src/data/` | B |
+| **B** : Paul Gouret | Analytics | `src/analytics/` | C |
+| **C** : Charles Boullay | Dashboard | `src/app/main.py`, `src/app/components.py` | D |
+| **D** : Johann Cali | Fondations et intégration | `src/app/pipeline.py`, `.github/`, `scripts/`, README | A |
 
 Chacun est relu par un autre membre et relit lui-même une part. Chacun écrit les tests de son code.
 
