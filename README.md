@@ -11,7 +11,15 @@ Cahier des charges : [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md). Répartitio
 
 ## Installation et lancement (Linux, Codespaces)
 
-Prérequis : Python 3.12.
+Prérequis : Git et Python 3.12 ou plus récent. La CI utilise Python 3.12.
+
+Sur Ubuntu ou Debian, le module `venv` s'installe à part :
+
+```bash
+sudo apt install python3-venv
+```
+
+Puis :
 
 ```bash
 git clone https://github.com/JohannCFi/esilv-marketpulse-if6-t01.git

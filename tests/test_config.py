@@ -2,6 +2,7 @@ from src.config import BENCHMARK, UNIVERSE
 
 
 def test_universe_has_three_distinct_series():
+    assert len(UNIVERSE) == 3
     assert len({series.ticker for series in UNIVERSE}) == 3
 
 
