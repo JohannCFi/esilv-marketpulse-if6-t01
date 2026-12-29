@@ -4,10 +4,26 @@ Application Python qui compare **Renault** et **Stellantis** au **CAC 40** sur u
 
 Question posée : sur un an, lequel des deux constructeurs a le mieux résisté face à l'indice ?
 
-> **État : en cours.** Les données et les calculs sont disponibles. L'assemblage du dashboard est en cours.
-
 Projet final du cours Python, Git et Linux, ESILV A4 Ingénierie financière, groupe IF6, équipe 01.
 Cahier des charges : [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md). Répartition des tâches : [docs/BACKLOG.md](docs/BACKLOG.md).
+
+![Dashboard MarketPulse sur un an](docs/dashboard.png)
+
+Du 29 décembre 2025 au 28 décembre 2026, Renault a mieux résisté que Stellantis, mais les deux ont fait moins bien que l'indice :
+
+| Série | Performance | Écart au CAC 40 |
+|---|---|---|
+| CAC 40 | +3,56 % | |
+| Renault | -18,19 % | -21,75 pts |
+| Stellantis | -69,13 % | -72,69 pts |
+
+Ces chiffres évoluent chaque jour : l'application recharge les cours à chaque affichage.
+
+## Utilisation
+
+- Choisir la période : 1 mois, 3 mois, 6 mois ou 1 an. Les indicateurs et le graphique sont recalculés ensemble.
+- Survoler les courbes pour lire les valeurs. Un double-clic annule le zoom.
+- Si Yahoo Finance ne répond pas, un message remplace les résultats.
 
 ## Installation et lancement (Linux, Codespaces)
 
