@@ -12,8 +12,6 @@ Statut : **en attente de validation par l'intervenant**
 | Charles Boullay | Dashboard (C) | [Tinmoiroine](https://github.com/Tinmoiroine) |
 
 - Dépôt : https://github.com/JohannCFi/esilv-marketpulse-if6-t01
-- Intervenant : à compléter
-- Date de validation : à compléter
 
 ## Question financière
 
