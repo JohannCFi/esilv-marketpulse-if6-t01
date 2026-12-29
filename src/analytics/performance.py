@@ -41,5 +41,11 @@ def cumulative_performance(prices: pd.DataFrame) -> pd.Series:
 
 
 def relative_performance(prices: pd.DataFrame, benchmark: str) -> pd.Series:
-    """Écart de performance de chaque instrument face au benchmark."""
-    raise NotImplementedError("À développer dans une Issue dédiée (jalon M2)")
+    """Écart de performance cumulée face à l'indice, en fraction : 0.05 = +5 points.
+
+    Le résultat contient une valeur par instrument, sans l'indice lui-même.
+    """
+    if benchmark not in prices.columns:
+        raise ValueError(f"L'indice {benchmark} est absent des données.")
+    performance = cumulative_performance(prices)
+    return performance.drop(benchmark) - performance[benchmark]
