@@ -33,7 +33,9 @@ def load_prices(tickers: list[str], period: str, interval: str) -> pd.DataFrame:
         raise RuntimeError("Yahoo Finance est indisponible. Réessayez plus tard.") from exc
 
     if not isinstance(data, pd.DataFrame) or data.empty:
-        raise RuntimeError("Yahoo Finance n'a renvoyé aucun cours pour cette période.")
+        raise RuntimeError(
+            "Yahoo Finance n'a renvoyé aucun cours : service indisponible ou période sans données."
+        )
 
     # Yahoo renvoie deux niveaux de colonnes (champ, symbole).
     close = data.get("Close")
