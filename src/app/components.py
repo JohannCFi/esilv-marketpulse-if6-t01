@@ -72,6 +72,9 @@ def build_performance_chart(
         height=450,
     )
 
+    fig.update_yaxes(fixedrange=True)
+    fig.update_xaxes(tickformat="%d/%m/%Y")
+
     return fig
 
 
@@ -83,7 +86,7 @@ def build_kpi_card(
     """Build an individual financial KPI card."""
     color = "#16A34A" if value > 0 else "#DC2626" if value < 0 else "#64748B"
 
-    formatted_value = f"{value * 100:+.2f}{unit}"
+    formatted_value = f"{value * 100:+.2f}".replace(".", ",") + f" {unit.strip()}"
 
     return html.Div(
         [
@@ -132,7 +135,7 @@ def build_kpis(
             build_kpi_card(
                 f"{instrument.name} vs {BENCHMARK.name}",
                 relative_performance[instrument.ticker],
-                unit=" pp",
+                unit=" pts",
             )
         )
 

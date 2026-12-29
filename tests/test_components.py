@@ -100,23 +100,23 @@ def test_empty_chart_raises_error():
 def test_positive_kpi():
     card = build_kpi_card("Renault", 0.20)
 
-    assert card.children[1].children == "+20.00%"
+    assert card.children[1].children == "+20,00 %"
 
 
 def test_negative_kpi():
     card = build_kpi_card("Stellantis", -0.20)
 
-    assert card.children[1].children == "-20.00%"
+    assert card.children[1].children == "-20,00 %"
 
 
 def test_relative_kpi():
     card = build_kpi_card(
-        "Relative performance",
+        "Performance relative",
         -0.30,
-        unit=" pp",
+        unit=" pts",
     )
 
-    assert card.children[1].children == "-30.00 pp"
+    assert card.children[1].children == "-30,00 pts"
 
 
 def test_kpis_count(
@@ -143,9 +143,21 @@ def test_kpi_values(
     values = [card.children[1].children for card in kpis.children]
 
     assert values == [
-        "+10.00%",
-        "+20.00%",
-        "-20.00%",
-        "+10.00 pp",
-        "-30.00 pp",
+        "+10,00 %",
+        "+20,00 %",
+        "-20,00 %",
+        "+10,00 pts",
+        "-30,00 pts",
     ]
+
+
+def test_chart_vertical_zoom_is_disabled(sample_data):
+    figure = build_performance_chart(sample_data)
+
+    assert figure.layout.yaxis.fixedrange is True
+
+
+def test_chart_uses_french_date_format(sample_data):
+    figure = build_performance_chart(sample_data)
+
+    assert figure.layout.xaxis.tickformat == "%d/%m/%Y"
