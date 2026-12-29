@@ -83,8 +83,9 @@ def test_no_common_date_gives_a_readable_message(monkeypatch):
     assert "Aucune date commune" in error
 
 
-def test_unexpected_bug_is_not_hidden(monkeypatch):
-    fake_loader(monkeypatch, KeyError("bug"))
+@pytest.mark.parametrize("bug", [KeyError("bug"), NotImplementedError("à développer")])
+def test_programming_error_is_not_hidden(monkeypatch, bug):
+    fake_loader(monkeypatch, bug)
 
-    with pytest.raises(KeyError):
+    with pytest.raises(type(bug)):
         pipeline.load_dashboard_data()

@@ -35,6 +35,9 @@ def load_dashboard_data(period: str = PERIOD) -> tuple[DashboardData | None, str
             performance=cumulative_performance(prices),
             relative_performance=relative_performance(prices, BENCHMARK.ticker),
         )
+    except NotImplementedError:
+        # Hérite de RuntimeError, mais signale du code manquant et non une panne.
+        raise
     except (RuntimeError, ValueError) as exc:
         # Erreurs prévues par le chargeur, l'alignement et les calculs.
         # Les autres sont des bugs : on les laisse remonter.
